@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --mr-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mr-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mr-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Samsung One UI 10 + Mediarulez Liquid Glass Tokens */
+    --mr-oneui-squircle-xl: 36px;
+    --mr-oneui-squircle-lg: 28px;
+    --mr-oneui-squircle-md: 20px;
+    --mr-oneui-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --mr-ink: #0b0f19;
+    --mr-ink-muted: #475467;
+    --mr-accent: #1a6dff;
+    --mr-accent-soft: #70adff;
+    --mr-canvas: #f4f8ff;
+  }
+
+  html {
+    font-family: var(--mr-font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--mr-canvas);
+    color: var(--mr-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--mr-font-display);
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--mr-font-mono);
+  }
+}
+
+/* Luminous Sky-Blue Atmospheric Hero Backdrop (Preserved Theme Colors) */
+.mr-hero-atmosphere {
+  background:
+    radial-gradient(58% 54% at 76% 32%, rgba(125, 179, 255, 0.54) 0%, rgba(173, 211, 255, 0.24) 44%, transparent 78%),
+    radial-gradient(48% 46% at 16% 20%, rgba(169, 208, 255, 0.52) 0%, rgba(215, 234, 255, 0.22) 52%, transparent 82%),
+    radial-gradient(60% 50% at 50% 96%, rgba(255, 255, 255, 0.96) 0%, rgba(240, 246, 255, 0.72) 55%, transparent 100%),
+    linear-gradient(158deg, #d7e8ff 0%, #edf4ff 42%, #f7faff 72%, #d2e6ff 100%);
+}
+
+.mr-section-sky {
+  background:
+    radial-gradient(54% 50% at 20% 24%, rgba(154, 198, 255, 0.34) 0%, transparent 72%),
+    radial-gradient(52% 48% at 84% 72%, rgba(145, 190, 255, 0.38) 0%, transparent 70%),
+    linear-gradient(180deg, #f5f9ff 0%, #e7f1ff 50%, #f4f8ff 100%);
+}
+
+/* Upper-Right Subtle Particle Dot-Matrix Mesh */
+.mr-dot-matrix {
+  background-image: radial-gradient(rgba(39, 108, 245, 0.24) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+/* Transparent Liquid Blur Glass Navbar (One UI 10 Inspired) */
+.mr-liquid-nav {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(235, 244, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  backdrop-filter: blur(26px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(120, 170, 255, 0.16),
+    0 10px 30px -14px rgba(15, 32, 68, 0.12);
+}
+
+.mr-liquid-nav-scrolled {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(236, 245, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(36px) saturate(230%) brightness(1.06);
+  -webkit-backdrop-filter: blur(36px) saturate(230%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(90, 150, 255, 0.22),
+    0 18px 44px -18px rgba(11, 27, 64, 0.2),
+    0 4px 14px -4px rgba(26, 109, 255, 0.1);
+}
+
+/* Liquid Glass Floating Surface */
+.mr-liquid-glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(241, 247, 255, 0.7) 100%
+  );
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 60px -16px rgba(11, 15, 25, 0.16);
+}
+
+/* Samsung One UI 10 Squircle Card Surfaces */
+.mr-oneui-card {
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 22px 54px -18px rgba(15, 32, 68, 0.11),
+    0 2px 10px -2px rgba(15, 32, 68, 0.04);
+  transition:
+    transform 0.42s var(--mr-oneui-spring),
+    box-shadow 0.42s var(--mr-oneui-spring),
+    border-color 0.3s ease;
+}
+
+.mr-oneui-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 30px 64px -18px rgba(26, 109, 255, 0.15),
+    0 6px 18px -4px rgba(15, 32, 68, 0.06);
+}
+
+/* One UI Window Sky Gradient Header */
+.mr-window-sky-header {
+  background: linear-gradient(
+    180deg,
+    rgba(199, 215, 255, 0.85) 0%,
+    rgba(227, 237, 255, 0.65) 55%,
+    rgba(248, 250, 255, 0.92) 100%
+  );
+}
+
+@keyframes mrLiquidDrift {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+.mr-ambient-orb {
+  animation: mrLiquidDrift 12s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf4ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 109, 255, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 109, 255, 0.45);
+}

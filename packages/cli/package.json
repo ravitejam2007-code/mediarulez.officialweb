@@ -1,0 +1,25 @@
+{
+  "name": "@mediarulez/cli",
+  "version": "1.0.0",
+  "description": "Mediarulez CLI — Download 4K video, lossless audio, and high-resolution images directly from your terminal.",
+  "type": "module",
+  "bin": {
+    "mediarulez": "./bin/mediarulez.js",
+    "mr": "./bin/mediarulez.js"
+  },
+  "scripts": {
+    "start": "node ./bin/mediarulez.js",
+    "test": "node --test ./test/cli.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mediarulez",
+    "cli",
+    "video-downloader",
+    "audio-extractor",
+    "image-downloader"
+  ],
+  "license": "MIT"
+}

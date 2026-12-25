@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mrPrismBlue" x1="10" y1="52" x2="54" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A6DFF" />
+      <stop offset="52%" stop-color="#4A92FF" />
+      <stop offset="100%" stop-color="#87BAFF" />
+    </linearGradient>
+    <linearGradient id="mrPrismInk" x1="12" y1="12" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F19" />
+      <stop offset="100%" stop-color="#1E2B45" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="#EEF5FF" />
+  <path
+    d="M14 47L23.8 18.2C24.7 15.5 28.4 15.3 29.6 17.9L35.2 30.2L41.8 17.8C43.1 15.4 46.7 15.7 47.5 18.4L50.5 47H42.6L40.2 30.5L34.5 40.7C33.5 42.5 30.9 42.4 30 40.6L24.8 30L21.7 47H14Z"
+    fill="url(#mrPrismInk)"
+  />
+  <path
+    d="M27.8 31.9C30.6 25.3 35.8 19.6 43.4 16.7C45.6 15.9 47.5 18 46.6 20.1C43.2 27.5 37.5 33.4 30.1 36.7C28.2 37.6 26.9 34 27.8 31.9Z"
+    fill="url(#mrPrismBlue)"
+    opacity="0.94"
+  />
+</svg>

@@ -1,0 +1,28 @@
+{
+  "name": "mediarulez-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mediarulez — Fast video, audio, and image media downloader across Website and CLI.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=apps/web run build",
+    "preview": "npm --workspace=apps/web run preview",
+    "cli": "node packages/cli/bin/mediarulez.js",
+    "test": "npm --workspace=packages/cli run test && node scripts/brand-audit.mjs",
+    "audit:brand": "node scripts/brand-audit.mjs"
+  },
+  "keywords": [
+    "mediarulez",
+    "media-downloader",
+    "video-downloader",
+    "audio-extractor",
+    "image-downloader",
+    "cli",
+    "one-ui"
+  ],
+  "license": "MIT"
+}
