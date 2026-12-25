@@ -235,42 +235,42 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
   };
 
   return (
-    <div className="mr-hero-atmosphere min-h-screen pt-28 pb-20 sm:pt-32">
+    <div className="min-h-screen pt-24 pb-16 sm:pt-32 sm:pb-20">
       <div className="mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8">
         {/* Back Breadcrumb */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-5 sm:mb-6 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
           <a
             href="/"
             onClick={onNavigateHome}
-            className="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/70 px-4 py-2 text-[13.5px] font-medium text-[#0B0F19] shadow-2xs backdrop-blur-xl transition-colors hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/75 px-3.5 sm:px-4 py-1.5 sm:py-2 text-[12.5px] sm:text-[13.5px] font-medium text-[#0B0F19] shadow-2xs backdrop-blur-xl transition-colors hover:bg-white"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Mediarulez Home
           </a>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1A6DFF]/20 bg-white/75 px-3.5 py-1.5 text-[12px] font-semibold text-[#1A6DFF] backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1A6DFF]/20 bg-white/80 px-3 sm:px-3.5 py-1.5 text-[11.5px] sm:text-[12px] font-semibold text-[#1A6DFF] backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
             Mediarulez Web Downloader
           </span>
         </div>
 
         {/* Page Header */}
-        <OneUIReveal className="mb-8">
-          <h1 className="font-display text-[2.1rem] font-semibold leading-tight tracking-[-0.03em] text-[#0B0F19] sm:text-[2.9rem]">
+        <OneUIReveal className="mb-6 sm:mb-8">
+          <h1 className="font-display text-[1.8rem] font-semibold leading-tight tracking-[-0.03em] text-[#0B0F19] sm:text-[2.45rem] lg:text-[2.9rem]">
             Download Video, Audio, Images &amp; More
           </h1>
-          <p className="mt-2.5 max-w-2xl text-[15.5px] text-[#475467]">
+          <p className="mt-2 sm:mt-2.5 max-w-2xl text-[14.5px] sm:text-[15.5px] text-[#475467]">
             Choose your media category, paste one or multiple links, customize output format and
             quality, and save files directly from your browser.
           </p>
         </OneUIReveal>
 
-        {/* Main Downloader Squircle Panel */}
+        {/* Main Downloader Panel */}
         <OneUIReveal delay={0.05}>
-          <div className="mr-oneui-card overflow-hidden bg-white/95 p-6 sm:p-9">
+          <div className="mr-oneui-card overflow-hidden p-4 sm:p-8 lg:p-9">
             {/* Top Controls Row: Media Category Tabs + Single/Batch Toggle */}
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#F1F5FC] p-1.5">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="inline-flex flex-wrap gap-1 rounded-[20px] sm:rounded-full bg-[#F1F5FC] p-1 sm:p-1.5">
                 {(
                   [
                     { id: 'video', label: 'Video', icon: <Film className="h-3.5 w-3.5" /> },
@@ -289,7 +289,7 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
                       key={tab.id}
                       type="button"
                       onClick={() => handleCategorySwitch(tab.id)}
-                      className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                      className={`relative inline-flex items-center gap-1.5 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-[12px] sm:text-[13px] font-medium transition-colors cursor-pointer ${
                         active ? 'text-white' : 'text-slate-600 hover:text-[#0B0F19]'
                       }`}
                     >
@@ -309,11 +309,11 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
                 })}
               </div>
 
-              <div className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-[#F8FAFF] p-1">
+              <div className="inline-flex self-start sm:self-auto items-center gap-1 rounded-full border border-slate-200 bg-[#F8FAFF] p-1">
                 <button
                   type="button"
                   onClick={() => setBatchMode(false)}
-                  className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                  className={`rounded-full px-3 sm:px-3.5 py-1.5 text-[12px] sm:text-[12.5px] font-medium transition-colors cursor-pointer ${
                     !batchMode ? 'bg-[#1A6DFF] text-white' : 'text-slate-600 hover:text-[#0B0F19]'
                   }`}
                 >
@@ -322,7 +322,7 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
                 <button
                   type="button"
                   onClick={() => setBatchMode(true)}
-                  className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                  className={`rounded-full px-3 sm:px-3.5 py-1.5 text-[12px] sm:text-[12.5px] font-medium transition-colors cursor-pointer ${
                     batchMode ? 'bg-[#1A6DFF] text-white' : 'text-slate-600 hover:text-[#0B0F19]'
                   }`}
                 >
@@ -332,10 +332,10 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
             </div>
 
             {/* URL Form */}
-            <form onSubmit={handleSubmit} className="mt-6">
+            <form onSubmit={handleSubmit} className="mt-5 sm:mt-6">
               {!batchMode ? (
-                <div className="flex flex-col gap-3 rounded-[26px] border border-slate-200 bg-[#F8FAFF] p-2.5 transition-shadow focus-within:border-[#1A6DFF]/45 focus-within:bg-white focus-within:shadow-[0_14px_34px_-16px_rgba(26,109,255,0.22)] sm:flex-row sm:items-center">
-                  <div className="flex flex-1 items-center gap-3 px-3">
+                <div className="flex flex-col gap-2.5 sm:gap-3 rounded-[22px] sm:rounded-[26px] border border-slate-200 bg-[#F8FAFF] p-2 sm:p-2.5 transition-shadow focus-within:border-[#1A6DFF]/45 focus-within:bg-white focus-within:shadow-[0_14px_34px_-16px_rgba(26,109,255,0.22)] sm:flex-row sm:items-center">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 px-2.5 sm:px-3">
                     <Link2 className="h-4 w-4 shrink-0 text-[#1A6DFF]" />
                     <input
                       type="url"
@@ -343,14 +343,14 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
                       value={urlInput}
                       onChange={(e) => setUrlInput(e.target.value)}
                       placeholder={`Paste ${preset.label.toLowerCase()} link here...`}
-                      className="w-full bg-transparent py-2 text-[14px] text-[#0B0F19] placeholder:text-slate-400 focus:outline-none"
+                      className="min-w-0 w-full bg-transparent py-2 text-[13.5px] sm:text-[14px] text-[#0B0F19] placeholder:text-slate-400 focus:outline-none"
                     />
                   </div>
                   <motion.button
                     type="submit"
                     whileTap={{ scale: 0.96 }}
                     disabled={isExtracting}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#0B0F19] px-6 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#1A6DFF] disabled:opacity-70 cursor-pointer"
+                    className="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-full bg-[#0B0F19] px-6 py-3 text-[13.5px] sm:text-[14px] font-medium text-white transition-colors hover:bg-[#1A6DFF] disabled:opacity-70 cursor-pointer"
                   >
                     {isExtracting ? (
                       <>
@@ -457,13 +457,13 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
               transition={{ duration: 0.32, ease: ONE_UI_EASE }}
               className="mt-8"
             >
-              <div className="mr-oneui-card bg-white/95 p-6 sm:p-8">
+              <div className="mr-oneui-card p-4 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                   <div>
-                    <h2 className="font-display text-[1.25rem] font-semibold text-[#0B0F19]">
+                    <h2 className="font-display text-[1.15rem] sm:text-[1.25rem] font-semibold text-[#0B0F19]">
                       Ready Downloads ({queue.length})
                     </h2>
-                    <p className="text-[13px] text-[#475467]">
+                    <p className="text-[12.5px] sm:text-[13px] text-[#475467]">
                       Click Save File to download directly or copy the equivalent Mediarulez CLI
                       command.
                     </p>
@@ -471,7 +471,7 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
                   <button
                     type="button"
                     onClick={() => setQueue([])}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 text-[12.5px] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 text-[12px] sm:text-[12.5px] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Clear List
@@ -487,7 +487,7 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.25, ease: ONE_UI_EASE }}
-                        className="flex flex-col justify-between gap-4 rounded-[24px] border border-slate-200/80 bg-[#F8FAFF] p-4 sm:flex-row sm:items-center"
+                        className="flex flex-col justify-between gap-3.5 sm:gap-4 rounded-[20px] sm:rounded-[24px] border border-slate-200/80 bg-[#F8FAFF] p-3.5 sm:p-4 sm:flex-row sm:items-center"
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
@@ -499,10 +499,10 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
                               {job.sizeLabel} · {job.createdAt}
                             </span>
                           </div>
-                          <div className="mt-1.5 truncate text-[15px] font-semibold text-[#0B0F19]">
+                          <div className="mt-1.5 truncate text-[14.5px] sm:text-[15px] font-semibold text-[#0B0F19]">
                             {job.title}
                           </div>
-                          <div className="truncate font-mono text-[12px] text-slate-500">
+                          <div className="truncate font-mono text-[11.5px] sm:text-[12px] text-slate-500">
                             {job.sourceUrl}
                           </div>
                         </div>
@@ -511,7 +511,7 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
                           <button
                             type="button"
                             onClick={() => copyCli(job.id, job.cliCommand)}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-[12.5px] font-medium text-[#0B0F19] hover:bg-slate-50 cursor-pointer"
+                            className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-[12.5px] font-medium text-[#0B0F19] hover:bg-slate-50 cursor-pointer"
                           >
                             {copiedId === job.id ? (
                               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
@@ -525,7 +525,7 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
                             type="button"
                             whileTap={{ scale: 0.96 }}
                             onClick={() => triggerFileSave(job)}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#0B0F19] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#1A6DFF] cursor-pointer"
+                            className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-full bg-[#0B0F19] px-4 py-2 text-[12.5px] font-medium text-white hover:bg-[#1A6DFF] cursor-pointer"
                           >
                             <Download className="h-3.5 w-3.5" />
                             Save File
@@ -541,7 +541,7 @@ export const DownloaderPage: React.FC<DownloaderPageProps> = ({ onNavigateHome }
         </AnimatePresence>
 
         {/* Bottom CLI Sync Callout */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[26px] border border-white/80 bg-white/70 px-6 py-4 backdrop-blur-xl">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[26px] border border-white/80 bg-white/75 px-6 py-4 backdrop-blur-xl">
           <div className="flex items-center gap-3 text-[13.5px] text-[#334155]">
             <Copy className="h-4 w-4 text-[#1A6DFF]" />
             <span>

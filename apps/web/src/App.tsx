@@ -53,35 +53,49 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F4F8FF] text-[#0B0F19]">
-        <LiquidNavbar
-          currentPage={currentPage}
-          onNavigate={navigate}
-          onOpenDownload={() => setDownloadOpen(true)}
-        />
+      <div className="mr-full-bg-canvas relative min-h-screen overflow-x-clip text-[#0B0F19]">
+        {/* Continuous Seamless Animated Blueish Sky Background Across Full Website */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        >
+          <div className="mr-aurora-orb-a absolute -right-[10%] -top-[6%] h-[540px] w-[540px] rounded-full blur-[110px]" />
+          <div className="mr-aurora-orb-b absolute -left-[12%] top-[18%] h-[500px] w-[500px] rounded-full blur-[110px]" />
+          <div className="mr-aurora-orb-a absolute -left-[10%] top-[46%] h-[520px] w-[520px] rounded-full blur-[115px]" />
+          <div className="mr-aurora-orb-b absolute -right-[10%] top-[62%] h-[560px] w-[560px] rounded-full blur-[120px]" />
+          <div className="mr-aurora-orb-c absolute left-[24%] bottom-[2%] h-[480px] w-[480px] rounded-full blur-[115px]" />
+        </div>
 
-        {currentPage === 'downloader' ? (
-          <main>
-            <DownloaderPage onNavigateHome={(e) => navigate('/', e)} />
-          </main>
-        ) : (
-          <main>
-            <HeroSection
-              onOpenDownload={() => setDownloadOpen(true)}
-              onOpenDownloaderPage={(e) => navigate('/downloader/', e)}
-            />
+        <div className="relative z-10">
+          <LiquidNavbar
+            currentPage={currentPage}
+            onNavigate={navigate}
+            onOpenDownload={() => setDownloadOpen(true)}
+          />
 
-            <MediaGuideShowcase
-              onOpenDownloaderPage={(e) => navigate('/downloader/', e)}
-            />
+          {currentPage === 'downloader' ? (
+            <main>
+              <DownloaderPage onNavigateHome={(e) => navigate('/', e)} />
+            </main>
+          ) : (
+            <main>
+              <HeroSection
+                onOpenDownload={() => setDownloadOpen(true)}
+                onOpenDownloaderPage={(e) => navigate('/downloader/', e)}
+              />
 
-            <MediaFormatsSection />
+              <MediaGuideShowcase
+                onOpenDownloaderPage={(e) => navigate('/downloader/', e)}
+              />
 
-            <CliShowcase />
-          </main>
-        )}
+              <MediaFormatsSection />
 
-        <Footer />
+              <CliShowcase />
+            </main>
+          )}
+
+          <Footer />
+        </div>
 
         <EcosystemModals isOpen={downloadOpen} onClose={() => setDownloadOpen(false)} />
       </div>

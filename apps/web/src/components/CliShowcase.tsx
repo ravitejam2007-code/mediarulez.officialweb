@@ -138,43 +138,43 @@ export const CliShowcase: React.FC = () => {
   };
 
   return (
-    <section id="cli" className="relative py-20 sm:py-28">
+    <section id="cli" className="relative py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Side: Typography & Command Pills */}
-          <OneUIReveal className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#1A6DFF]/20 bg-white/80 px-3.5 py-1 text-[12.5px] font-semibold text-[#1A6DFF] shadow-2xs">
+          <OneUIReveal className="min-w-0 lg:col-span-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#1A6DFF]/20 bg-white/80 px-3.5 py-1 text-[12px] sm:text-[12.5px] font-semibold text-[#1A6DFF] shadow-2xs">
               <Terminal className="h-3.5 w-3.5" />
               Mediarulez CLI
             </span>
 
-            <h2 className="font-display mt-5 text-[2rem] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0B0F19] sm:text-[2.65rem]">
+            <h2 className="font-display mt-4 sm:mt-5 text-[1.75rem] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0B0F19] sm:text-[2.45rem] lg:text-[2.65rem]">
               Download any media right from your terminal
             </h2>
 
-            <p className="mt-4 text-[15.5px] leading-relaxed text-[#475467]">
+            <p className="mt-3.5 sm:mt-4 text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#475467]">
               Grab 4K videos, extract lossless audio, inspect available streams, and automate batch
               image downloads using{' '}
-              <code className="rounded-md bg-white/90 px-1.5 py-0.5 text-[13.5px] font-semibold text-[#0B0F19] shadow-2xs">
+              <code className="rounded-md bg-white/90 px-1.5 py-0.5 text-[13px] sm:text-[13.5px] font-semibold text-[#0B0F19] shadow-2xs">
                 mediarulez
               </code>{' '}
               or its short{' '}
-              <code className="rounded-md bg-white/90 px-1.5 py-0.5 text-[13.5px] font-semibold text-[#0B0F19] shadow-2xs">
+              <code className="rounded-md bg-white/90 px-1.5 py-0.5 text-[13px] sm:text-[13.5px] font-semibold text-[#0B0F19] shadow-2xs">
                 mr
               </code>{' '}
               alias.
             </p>
 
             {/* Install Pill */}
-            <div className="mt-6 flex items-center justify-between rounded-[20px] border border-slate-200/90 bg-white/90 px-4 py-3 shadow-xs">
-              <code className="text-[13px] font-medium text-[#0B0F19]">
+            <div className="mt-5 sm:mt-6 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 rounded-[20px] border border-white/90 bg-white/90 px-3.5 sm:px-4 py-3 shadow-xs">
+              <code className="min-w-0 truncate text-[12px] sm:text-[13px] font-medium text-[#0B0F19]">
                 npm install -g @mediarulez/cli
               </code>
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.94 }}
                 onClick={handleCopyInstall}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF2FF] px-3 py-1 text-[12px] font-semibold text-[#1A6DFF] transition-colors hover:bg-[#DCEBFF] cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#EAF2FF] px-3 py-1 text-[12px] font-semibold text-[#1A6DFF] transition-colors hover:bg-[#DCEBFF] cursor-pointer"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? 'Copied' : 'Copy'}
@@ -182,7 +182,7 @@ export const CliShowcase: React.FC = () => {
             </div>
 
             {/* Interactive Preset Chips */}
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-5 sm:mt-6 flex flex-wrap gap-2">
               {PRESET_COMMANDS.map((preset) => {
                 const active = !customLines && activeId === preset.id;
                 return (
@@ -193,10 +193,10 @@ export const CliShowcase: React.FC = () => {
                       setCustomLines(null);
                       setActiveId(preset.id);
                     }}
-                    className={`rounded-full px-3.5 py-2 text-[12.5px] font-mono transition-all cursor-pointer ${
+                    className={`rounded-full px-3 sm:px-3.5 py-1.5 sm:py-2 text-[11.5px] sm:text-[12.5px] font-mono transition-all cursor-pointer ${
                       active
                         ? 'bg-[#0B0F19] text-white shadow-[0_8px_20px_-6px_rgba(11,15,25,0.45)]'
-                        : 'border border-slate-200/80 bg-white/80 text-slate-700 hover:border-[#1A6DFF]/40 hover:bg-white'
+                        : 'border border-white/80 bg-white/80 text-slate-700 hover:border-[#1A6DFF]/40 hover:bg-white'
                     }`}
                   >
                     {preset.label}
@@ -206,59 +206,61 @@ export const CliShowcase: React.FC = () => {
             </div>
           </OneUIReveal>
 
-          {/* Right Side: Interactive Crisp White Terminal */}
-          <OneUIReveal delay={0.1} className="lg:col-span-7">
-            <div className="mr-oneui-card overflow-hidden bg-white">
-              <div className="mr-window-sky-header flex items-center justify-between border-b border-white/80 px-5 py-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-rose-400/90" />
-                  <span className="h-3 w-3 rounded-full bg-amber-400/90" />
-                  <span className="h-3 w-3 rounded-full bg-emerald-400/90" />
-                  <span className="ml-3 font-mono text-[12px] font-medium text-[#334155]">
+          {/* Right Side: Interactive White + Sky-Blue Terminal */}
+          <OneUIReveal delay={0.1} className="min-w-0 lg:col-span-7">
+            <div className="mr-oneui-card overflow-hidden">
+              <div className="mr-window-sky-header flex items-center justify-between gap-2 px-4 sm:px-5 py-3 sm:py-3.5">
+                <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                  <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-rose-400/90" />
+                  <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-amber-400/90" />
+                  <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-emerald-400/90" />
+                  <span className="ml-2 truncate font-mono text-[11.5px] sm:text-[12px] font-medium text-[#334155]">
                     mediarulez — terminal
                   </span>
                 </div>
-                <span className="rounded-full bg-[#EAF2FF] px-3 py-0.5 font-mono text-[11px] font-semibold text-[#1A6DFF]">
+                <span className="shrink-0 rounded-full bg-[#EAF2FF] px-2.5 sm:px-3 py-0.5 font-mono text-[10.5px] sm:text-[11px] font-semibold text-[#1A6DFF]">
                   mr v1.0.0
                 </span>
               </div>
 
-              <div className="bg-[#F8FAFF] p-6 font-mono text-[13px] leading-relaxed">
-                <div className="flex items-center gap-2 text-[#475467]">
-                  <span className="font-semibold text-[#1A6DFF]">~/downloads</span>
-                  <span className="text-slate-400">$</span>
-                  <span className="font-medium text-[#0B0F19] break-all">{displayedCmd}</span>
-                </div>
+              <div className="bg-gradient-to-b from-[#F7FAFF] to-white p-4 sm:p-6 font-mono text-[11.5px] sm:text-[13px] leading-relaxed">
+                <div className="overflow-x-auto pb-1">
+                  <div className="flex items-center gap-2 text-[#475467] whitespace-nowrap">
+                    <span className="font-semibold text-[#1A6DFF]">~/downloads</span>
+                    <span className="text-slate-400">$</span>
+                    <span className="font-medium text-[#0B0F19]">{displayedCmd}</span>
+                  </div>
 
-                <motion.div
-                  key={displayedCmd + displayedLines.length}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, ease: ONE_UI_EASE }}
-                  className="mt-4 space-y-1.5"
-                >
-                  {displayedLines.map((line, i) => (
-                    <div key={i} className={toneClass(line.tone)}>
-                      {line.text}
-                    </div>
-                  ))}
-                </motion.div>
+                  <motion.div
+                    key={displayedCmd + displayedLines.length}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, ease: ONE_UI_EASE }}
+                    className="mt-4 space-y-1.5 whitespace-pre"
+                  >
+                    {displayedLines.map((line, i) => (
+                      <div key={i} className={toneClass(line.tone)}>
+                        {line.text}
+                      </div>
+                    ))}
+                  </motion.div>
+                </div>
 
                 <form
                   onSubmit={handleRunCustom}
-                  className="mt-6 flex items-center gap-2 rounded-[18px] border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-2xs"
+                  className="mt-5 sm:mt-6 flex items-center gap-2 rounded-[16px] sm:rounded-[18px] border border-[#DCEBFF] bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 shadow-2xs"
                 >
                   <span className="font-semibold text-[#1A6DFF]">$</span>
                   <input
                     type="text"
                     value={customCmd}
                     onChange={(e) => setCustomCmd(e.target.value)}
-                    placeholder="Try: mediarulez audio <url> or mediarulez inspect <url>"
-                    className="flex-1 bg-transparent text-[13px] text-[#0B0F19] placeholder:text-slate-400 focus:outline-none"
+                    placeholder="Try: mediarulez audio <url>"
+                    className="min-w-0 flex-1 bg-transparent text-[12px] sm:text-[13px] text-[#0B0F19] placeholder:text-slate-400 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1 rounded-full bg-[#0B0F19] px-3.5 py-1.5 text-[11.5px] font-sans font-semibold text-white transition-colors hover:bg-[#1A6DFF] cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#0B0F19] px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-[11.5px] font-sans font-semibold text-white transition-colors hover:bg-[#1A6DFF] cursor-pointer"
                   >
                     <Play className="h-3 w-3" />
                     Run

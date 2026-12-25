@@ -39,21 +39,6 @@ function roundRectPath(
   ctx.closePath();
 }
 
-function drawBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number) {
-  const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, '#DCEBFF');
-  bg.addColorStop(0.5, '#EEF5FF');
-  bg.addColorStop(1, '#D3E6FF');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, w, h);
-
-  const orb = ctx.createRadialGradient(960, 180, 20, 960, 180, 440);
-  orb.addColorStop(0, 'rgba(26, 109, 255, 0.2)');
-  orb.addColorStop(1, 'rgba(26, 109, 255, 0)');
-  ctx.fillStyle = orb;
-  ctx.fillRect(0, 0, w, h);
-}
-
 function drawSmoothCursor(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -94,18 +79,18 @@ function drawSmoothCursor(
 
 function getCursorState(t: number) {
   const waypoints = [
-    { t: 0.0, x: 220, y: 215 },
-    { t: 0.12, x: 220, y: 215 },
-    { t: 0.18, x: 336, y: 215 }, // Audio
-    { t: 0.26, x: 336, y: 215 },
-    { t: 0.32, x: 452, y: 215 }, // Images
-    { t: 0.38, x: 452, y: 215 },
-    { t: 0.44, x: 220, y: 215 }, // Back to Video
-    { t: 0.52, x: 470, y: 318 }, // URL box
-    { t: 0.62, x: 256, y: 408 }, // Format pill
-    { t: 0.7, x: 1012, y: 316 }, // Download button
-    { t: 0.94, x: 1012, y: 316 },
-    { t: 1.0, x: 220, y: 215 },
+    { t: 0.0, x: 145, y: 185 },
+    { t: 0.12, x: 145, y: 185 },
+    { t: 0.18, x: 280, y: 185 },
+    { t: 0.26, x: 280, y: 185 },
+    { t: 0.32, x: 415, y: 185 },
+    { t: 0.38, x: 415, y: 185 },
+    { t: 0.44, x: 145, y: 185 },
+    { t: 0.52, x: 470, y: 312 },
+    { t: 0.62, x: 180, y: 422 },
+    { t: 0.7, x: 1090, y: 312 },
+    { t: 0.94, x: 1090, y: 312 },
+    { t: 1.0, x: 145, y: 185 },
   ];
 
   for (let i = 0; i < waypoints.length - 1; i += 1) {
@@ -116,7 +101,7 @@ function getCursorState(t: number) {
       return { x: lerp(a.x, b.x, local), y: lerp(a.y, b.y, local) };
     }
   }
-  return { x: 220, y: 215 };
+  return { x: 145, y: 185 };
 }
 
 function drawWebsiteTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number) {
@@ -124,42 +109,31 @@ function drawWebsiteTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number
   const h = 720;
   const t = (elapsed % DURATION_SECONDS) / DURATION_SECONDS;
 
-  drawBackdrop(ctx, w, h);
-
-  // Main White Card Window
-  ctx.save();
-  ctx.shadowColor = 'rgba(11, 27, 64, 0.14)';
-  ctx.shadowBlur = 42;
-  ctx.shadowOffsetY = 18;
+  // Clean edge-to-edge white surface (no extra double outer box)
   ctx.fillStyle = '#FFFFFF';
-  roundRectPath(ctx, 110, 68, 1060, 584, 42);
-  ctx.fill();
-  ctx.restore();
+  ctx.fillRect(0, 0, w, h);
 
-  // Soft Sky Header
-  const headerGrad = ctx.createLinearGradient(110, 68, 110, 148);
-  headerGrad.addColorStop(0, 'rgba(199, 215, 255, 0.72)');
-  headerGrad.addColorStop(1, 'rgba(248, 250, 255, 0.95)');
-  ctx.save();
-  roundRectPath(ctx, 110, 68, 1060, 82, 42);
-  ctx.clip();
+  // Luminous sky-blue top header fade
+  const headerGrad = ctx.createLinearGradient(0, 0, 0, 114);
+  headerGrad.addColorStop(0, '#DCEBFF');
+  headerGrad.addColorStop(0.55, '#EEF5FF');
+  headerGrad.addColorStop(1, '#FFFFFF');
   ctx.fillStyle = headerGrad;
-  ctx.fillRect(110, 68, 1060, 82);
-  ctx.restore();
+  ctx.fillRect(0, 0, w, 114);
 
   ctx.fillStyle = '#0B0F19';
-  ctx.font = '600 24px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText('Mediarulez Web Downloader', 156, 118);
+  ctx.font = '600 26px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.fillText('Mediarulez Web Downloader', 68, 66);
 
-  // Status Pill (no external branding)
+  // Status Pill
   const statusText =
     t >= 0.89 ? 'Saved Cleanly' : t >= 0.7 ? 'Downloading...' : 'Mediarulez Ready';
   ctx.fillStyle = t >= 0.89 ? '#ECFDF5' : '#EAF2FF';
-  roundRectPath(ctx, 914, 89, 212, 40, 20);
+  roundRectPath(ctx, 982, 36, 230, 44, 22);
   ctx.fill();
   ctx.fillStyle = t >= 0.89 ? '#059669' : '#1A6DFF';
-  ctx.font = '600 16px Inter, sans-serif';
-  ctx.fillText(statusText, 946, 115);
+  ctx.font = '600 17px Inter, sans-serif';
+  ctx.fillText(statusText, 1018, 64);
 
   // Smooth Sliding Tab Pill (Video -> Audio -> Images -> Video)
   const tabs = ['Video', 'Audio', 'Images', 'More'];
@@ -174,26 +148,25 @@ function drawWebsiteTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number
   const activeTabIdx = Math.round(tabPos);
 
   ctx.fillStyle = '#F1F5FC';
-  roundRectPath(ctx, 156, 184, 480, 62, 31);
+  roundRectPath(ctx, 68, 150, 554, 68, 34);
   ctx.fill();
 
-  // Sliding obsidian pill
   ctx.fillStyle = '#0B0F19';
-  roundRectPath(ctx, 164 + tabPos * 116, 192, 112, 46, 23);
+  roundRectPath(ctx, 76 + tabPos * 135, 158, 132, 52, 26);
   ctx.fill();
 
   tabs.forEach((tab, idx) => {
-    const tx = 164 + idx * 116;
+    const tx = 76 + idx * 135;
     ctx.fillStyle = Math.abs(tabPos - idx) < 0.45 ? '#FFFFFF' : '#475467';
-    ctx.font = '600 18px Inter, sans-serif';
-    ctx.fillText(tab, tx + 28, 221);
+    ctx.font = '600 19px Inter, sans-serif';
+    ctx.fillText(tab, tx + 36, 191);
   });
 
-  // URL Input Box + Smooth Typing
+  // URL Input Bar + Smooth Typing
   ctx.fillStyle = '#F8FAFF';
   ctx.strokeStyle = t >= 0.46 && t < 0.7 ? '#1A6DFF' : '#E2E8F0';
   ctx.lineWidth = 2.5;
-  roundRectPath(ctx, 156, 278, 968, 76, 38);
+  roundRectPath(ctx, 68, 266, 1144, 88, 44);
   ctx.fill();
   ctx.stroke();
 
@@ -205,40 +178,40 @@ function drawWebsiteTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number
         ? Math.floor(24 + easeInOutCubic((t - 0.44) / 0.14) * (fullUrl.length - 24))
         : fullUrl.length;
   ctx.fillStyle = '#0B0F19';
-  ctx.font = '500 20px "JetBrains Mono", monospace';
-  ctx.fillText(fullUrl.slice(0, charCount), 192, 323);
+  ctx.font = '500 22px "JetBrains Mono", monospace';
+  ctx.fillText(fullUrl.slice(0, charCount), 108, 318);
 
   // Download CTA button
   const btnPressed = t > 0.68 && t < 0.75;
   ctx.fillStyle = btnPressed ? '#1A6DFF' : '#0B0F19';
-  roundRectPath(ctx, 916, 290, 194, 52, 26);
+  roundRectPath(ctx, 976, 280, 218, 60, 30);
   ctx.fill();
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '600 18px Inter, sans-serif';
-  ctx.fillText(t > 0.7 && t < 0.89 ? 'Downloading...' : 'Download', 954, 322);
+  ctx.font = '600 19px Inter, sans-serif';
+  ctx.fillText(t > 0.7 && t < 0.89 ? 'Downloading...' : 'Download', 1020, 317);
 
   // Quality Pills
   const qualities = ['4K MP4 (2160p)', '1080p HD', 'FLAC Lossless', 'Original PNG'];
   const activeQualityIdx = activeTabIdx === 1 ? 2 : activeTabIdx === 2 ? 3 : 0;
   qualities.forEach((q, idx) => {
-    const qx = 156 + idx * 214;
+    const qx = 68 + idx * 246;
     const active = idx === activeQualityIdx;
     ctx.fillStyle = active ? '#EAF2FF' : '#FFFFFF';
     ctx.strokeStyle = active ? '#1A6DFF' : '#E2E8F0';
     ctx.lineWidth = 2;
-    roundRectPath(ctx, qx, 384, 198, 46, 23);
+    roundRectPath(ctx, qx, 396, 226, 52, 26);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = active ? '#1A6DFF' : '#475467';
-    ctx.font = '600 16px Inter, sans-serif';
-    ctx.fillText(q, qx + 22, 413);
+    ctx.font = '600 17px Inter, sans-serif';
+    ctx.fillText(q, qx + 26, 428);
   });
 
-  // Output Card & Smooth Progress Bar
+  // Output Card & Progress Bar
   ctx.fillStyle = '#F6F9FF';
   ctx.strokeStyle = '#E2E8F0';
   ctx.lineWidth = 1.5;
-  roundRectPath(ctx, 156, 460, 968, 152, 28);
+  roundRectPath(ctx, 68, 492, 1144, 168, 32);
   ctx.fill();
   ctx.stroke();
 
@@ -248,33 +221,33 @@ function drawWebsiteTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number
     'Architecture Collection — 12 PNG Photos (42.1 MB)',
   ];
   ctx.fillStyle = '#0B0F19';
-  ctx.font = '600 21px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText(titles[activeTabIdx] ?? titles[0], 192, 508);
+  ctx.font = '600 23px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.fillText(titles[activeTabIdx] ?? titles[0], 108, 544);
 
   const progress = t < 0.7 ? 0 : easeInOutCubic((t - 0.7) / 0.19);
   ctx.fillStyle = '#E2E8F0';
-  roundRectPath(ctx, 192, 534, 896, 14, 7);
+  roundRectPath(ctx, 108, 574, 1064, 14, 7);
   ctx.fill();
 
   if (progress > 0) {
-    const barGrad = ctx.createLinearGradient(192, 0, 1088, 0);
+    const barGrad = ctx.createLinearGradient(108, 0, 1172, 0);
     barGrad.addColorStop(0, '#1A6DFF');
     barGrad.addColorStop(1, '#68A8FF');
     ctx.fillStyle = barGrad;
-    roundRectPath(ctx, 192, 534, Math.max(24, 896 * progress), 14, 7);
+    roundRectPath(ctx, 108, 574, Math.max(24, 1064 * progress), 14, 7);
     ctx.fill();
   }
 
   ctx.fillStyle = progress >= 0.99 ? '#059669' : '#475467';
-  ctx.font = '600 17px Inter, sans-serif';
+  ctx.font = '600 18px Inter, sans-serif';
   ctx.fillText(
     progress >= 0.99
       ? '✓ Saved cleanly to Downloads folder'
       : progress > 0
         ? `Downloading media... ${Math.round(progress * 100)}%`
         : 'Select Video, Audio, or Images and click Download',
-    192,
-    586
+    108,
+    628
   );
 
   // Smooth Cursor + Click Ripples
@@ -295,79 +268,61 @@ function drawCliTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number) {
   const h = 720;
   const t = (elapsed % DURATION_SECONDS) / DURATION_SECONDS;
 
-  // Bright Luminous Sky-Blue Backdrop (Matches Website Video)
-  drawBackdrop(ctx, w, h);
-
-  // Crisp White Terminal Card Window
-  ctx.save();
-  ctx.shadowColor = 'rgba(11, 27, 64, 0.14)';
-  ctx.shadowBlur = 42;
-  ctx.shadowOffsetY = 18;
+  // Clean edge-to-edge white surface (no extra double outer box)
   ctx.fillStyle = '#FFFFFF';
-  roundRectPath(ctx, 90, 62, 1100, 596, 40);
-  ctx.fill();
-  ctx.restore();
+  ctx.fillRect(0, 0, w, h);
 
-  // Subtle Outer Border
-  ctx.strokeStyle = 'rgba(226, 232, 240, 0.9)';
-  ctx.lineWidth = 1.5;
-  roundRectPath(ctx, 90, 62, 1100, 596, 40);
-  ctx.stroke();
-
-  // Soft Sky Title Bar
-  const headerGrad = ctx.createLinearGradient(90, 62, 90, 140);
-  headerGrad.addColorStop(0, 'rgba(199, 215, 255, 0.72)');
-  headerGrad.addColorStop(1, 'rgba(248, 250, 255, 0.95)');
-  ctx.save();
-  roundRectPath(ctx, 90, 62, 1100, 78, 40);
-  ctx.clip();
+  // Luminous sky-blue top header fade
+  const headerGrad = ctx.createLinearGradient(0, 0, 0, 104);
+  headerGrad.addColorStop(0, '#DCEBFF');
+  headerGrad.addColorStop(0.55, '#EEF5FF');
+  headerGrad.addColorStop(1, '#FFFFFF');
   ctx.fillStyle = headerGrad;
-  ctx.fillRect(90, 62, 1100, 78);
-  ctx.restore();
+  ctx.fillRect(0, 0, w, 104);
 
   const dots = ['#F43F5E', '#F59E0B', '#10B981'];
   dots.forEach((c, i) => {
     ctx.fillStyle = c;
     ctx.beginPath();
-    ctx.arc(138 + i * 22, 101, 6.5, 0, Math.PI * 2);
+    ctx.arc(68 + i * 24, 52, 7.5, 0, Math.PI * 2);
     ctx.fill();
   });
 
   ctx.fillStyle = '#0B0F19';
-  ctx.font = '600 18px "JetBrains Mono", monospace';
-  ctx.fillText('mediarulez-cli — terminal', 220, 107);
+  ctx.font = '600 20px "JetBrains Mono", monospace';
+  ctx.fillText('mediarulez-cli — terminal', 160, 59);
 
   ctx.fillStyle = '#EAF2FF';
-  roundRectPath(ctx, 1020, 81, 134, 38, 19);
+  roundRectPath(ctx, 1068, 32, 148, 40, 20);
   ctx.fill();
   ctx.fillStyle = '#1A6DFF';
-  ctx.font = '600 15px "JetBrains Mono", monospace';
-  ctx.fillText('mr v1.0.0', 1046, 105);
+  ctx.font = '600 16px "JetBrains Mono", monospace';
+  ctx.fillText('mr v1.0.0', 1098, 58);
 
-  // Light Inner Terminal Canvas Area
+  // Single Clean Sky-White Terminal Viewport
   ctx.fillStyle = '#F8FAFF';
-  ctx.strokeStyle = '#E2E8F0';
+  ctx.strokeStyle = '#DCEBFF';
   ctx.lineWidth = 1.5;
-  roundRectPath(ctx, 126, 162, 1028, 462, 26);
+  roundRectPath(ctx, 48, 114, 1184, 558, 28);
   ctx.fill();
   ctx.stroke();
 
   // Terminal Lines Sequenced Smoothly
-  ctx.font = '500 19px "JetBrains Mono", monospace';
-  let y = 212;
-  const lineH = 35;
+  ctx.font = '500 21px "JetBrains Mono", monospace';
+  let y = 174;
+  const lineH = 40;
 
   const writeLine = (prompt: string, text: string, color = '#0B0F19', alpha = 1) => {
     ctx.save();
     ctx.globalAlpha = clamp01(alpha);
     if (prompt) {
       ctx.fillStyle = '#1A6DFF';
-      ctx.fillText(prompt, 162, y);
+      ctx.fillText(prompt, 92, y);
       ctx.fillStyle = '#0B0F19';
-      ctx.fillText(text, 162 + ctx.measureText(prompt + ' ').width, y);
+      ctx.fillText(text, 92 + ctx.measureText(prompt + ' ').width, y);
     } else {
       ctx.fillStyle = color;
-      ctx.fillText(text, 162, y);
+      ctx.fillText(text, 92, y);
     }
     ctx.restore();
     y += lineH;
@@ -386,9 +341,9 @@ function drawCliTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number) {
     writeLine('', '  image   png    6000x4000 original   14.2 MB', '#475467', fade1);
   }
 
-  y += 14;
+  y += 18;
 
-  // Phase 2: Video download with smooth rounded progress bar
+  // Phase 2: Video download with smooth sky-blue progress bar
   if (t >= 0.32) {
     const cmd2 = 'mediarulez video https://media.example.com/reel --quality 2160p';
     const typed2 =
@@ -399,22 +354,22 @@ function drawCliTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number) {
 
     if (t >= 0.46) {
       const dlPct = easeInOutCubic((t - 0.46) / 0.18);
-      const barY = y - 15;
+      const barY = y - 16;
       ctx.fillStyle = '#E2E8F0';
-      roundRectPath(ctx, 184, barY, 440, 12, 6);
+      roundRectPath(ctx, 114, barY, 500, 14, 7);
       ctx.fill();
 
       if (dlPct > 0) {
-        const barGrad = ctx.createLinearGradient(184, 0, 624, 0);
+        const barGrad = ctx.createLinearGradient(114, 0, 614, 0);
         barGrad.addColorStop(0, '#1A6DFF');
         barGrad.addColorStop(1, '#68A8FF');
         ctx.fillStyle = barGrad;
-        roundRectPath(ctx, 184, barY, Math.max(18, 440 * dlPct), 12, 6);
+        roundRectPath(ctx, 114, barY, Math.max(18, 500 * dlPct), 14, 7);
         ctx.fill();
       }
 
       ctx.fillStyle = dlPct >= 0.99 ? '#059669' : '#1A6DFF';
-      ctx.fillText(`${Math.round(dlPct * 100)}%  284.2 MB`, 642, y - 4);
+      ctx.fillText(`${Math.round(dlPct * 100)}%  284.2 MB`, 634, y - 4);
       y += lineH;
 
       if (dlPct >= 0.99) {
@@ -428,7 +383,7 @@ function drawCliTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number) {
     }
   }
 
-  y += 14;
+  y += 18;
 
   // Phase 3: Audio & Image commands
   if (t >= 0.68) {
@@ -510,7 +465,7 @@ export const TutorialVideoPlayer: React.FC<TutorialVideoPlayerProps> = ({ kind }
   }, [kind]);
 
   return (
-    <div className="relative overflow-hidden rounded-[28px] border border-white/90 bg-[#EEF5FF] shadow-[0_24px_60px_-18px_rgba(11,27,64,0.18)]">
+    <div className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] border border-[#DCEBFF]/80 bg-white shadow-[0_18px_46px_-18px_rgba(26,109,255,0.16)]">
       <canvas
         ref={canvasRef}
         width={1280}

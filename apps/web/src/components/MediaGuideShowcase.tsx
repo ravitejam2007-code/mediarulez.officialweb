@@ -14,23 +14,23 @@ export const MediaGuideShowcase: React.FC<MediaGuideShowcaseProps> = ({
   return (
     <section
       id="website"
-      className="mr-section-sky relative overflow-hidden py-16 sm:py-24 lg:py-28"
+      className="relative py-12 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
-        <OneUIReveal className="mb-12 text-center sm:mb-16">
-          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#1A6DFF]/20 bg-white/75 px-3.5 py-1 text-[12.5px] font-semibold tracking-wide text-[#1A6DFF] uppercase backdrop-blur-md">
+        <OneUIReveal className="mb-9 text-center sm:mb-14">
+          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#1A6DFF]/20 bg-white/80 px-3.5 py-1 text-[12px] sm:text-[12.5px] font-semibold tracking-wide text-[#1A6DFF] uppercase backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" />
             Official Video Guides
           </p>
-          <h2 className="font-display text-[2rem] font-semibold tracking-[-0.03em] text-[#0B0F19] sm:text-[2.75rem] lg:text-[3.15rem]">
+          <h2 className="font-display text-[1.75rem] font-semibold tracking-[-0.03em] text-[#0B0F19] sm:text-[2.6rem] lg:text-[3.15rem]">
             Mediarulez across Website and CLI
           </h2>
         </OneUIReveal>
 
-        <div className="space-y-10 lg:space-y-12">
+        <div className="space-y-7 sm:space-y-10 lg:space-y-12">
           {/* SECTION 1: WEBSITE + AUTO-PLAYING TUTORIAL VIDEO */}
           <OneUIReveal>
-            <div className="mr-oneui-card grid grid-cols-1 items-center gap-8 bg-white/95 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+            <div className="mr-oneui-card grid grid-cols-1 items-center gap-6 sm:gap-8 p-4 sm:p-8 lg:grid-cols-12 lg:p-10">
               <div className="lg:col-span-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5">
@@ -66,13 +66,13 @@ export const MediaGuideShowcase: React.FC<MediaGuideShowcaseProps> = ({
                   </span>
                 </div>
 
-                <div className="mt-7">
+                <div className="mt-6 sm:mt-7">
                   <motion.a
                     href="/downloader/"
                     onClick={onOpenDownloaderPage}
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0B0F19] px-5 py-3 text-[14px] font-medium text-white shadow-sm transition-colors hover:bg-[#1A6DFF]"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#0B0F19] px-5 py-3 text-[14px] font-medium text-white shadow-sm transition-colors hover:bg-[#1A6DFF]"
                   >
                     Open Web Downloader
                     <ArrowUpRight className="h-4 w-4" />
@@ -88,7 +88,7 @@ export const MediaGuideShowcase: React.FC<MediaGuideShowcaseProps> = ({
 
           {/* SECTION 2: CLI + AUTO-PLAYING CLI REFERENCE VIDEO */}
           <OneUIReveal delay={0.08}>
-            <div className="mr-oneui-card grid grid-cols-1 items-center gap-8 bg-white/95 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
+            <div className="mr-oneui-card grid grid-cols-1 items-center gap-6 sm:gap-8 p-4 sm:p-8 lg:grid-cols-12 lg:p-10">
               <div className="lg:col-span-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5">
@@ -123,13 +123,13 @@ export const MediaGuideShowcase: React.FC<MediaGuideShowcaseProps> = ({
                   </span>
                 </div>
 
-                <div className="mt-7">
+                <div className="mt-6 sm:mt-7">
                   <motion.a
                     href="#cli"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     transition={{ duration: 0.2, ease: ONE_UI_EASE }}
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-[#F8FAFF] px-5 py-3 text-[14px] font-medium text-[#0B0F19] transition-colors hover:border-[#1A6DFF]/35 hover:bg-[#EAF2FF]"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#DCEBFF] bg-[#F4F8FF] px-5 py-3 text-[14px] font-medium text-[#0B0F19] transition-colors hover:border-[#1A6DFF]/35 hover:bg-[#EAF2FF]"
                   >
                     Try CLI Playground
                     <ArrowRight className="h-4 w-4" />

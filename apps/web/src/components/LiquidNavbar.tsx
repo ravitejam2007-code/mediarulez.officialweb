@@ -38,14 +38,14 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6 pt-3 transition-all duration-500">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6 pt-2.5 sm:pt-3 transition-all duration-500">
       <motion.nav
         layout
         transition={{ duration: 0.42, ease: ONE_UI_EASE }}
         className={`relative mx-auto grid grid-cols-2 md:grid-cols-3 items-center transition-all duration-500 ${
           isScrolled
-            ? 'mr-liquid-nav-scrolled max-w-[820px] rounded-full px-4 sm:px-5 py-2'
-            : 'mr-liquid-nav max-w-[980px] rounded-full px-4 sm:px-6 py-2.5'
+            ? 'mr-liquid-nav-scrolled max-w-[780px] rounded-full px-3.5 sm:px-5 py-2'
+            : 'mr-liquid-nav max-w-[960px] rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5'
         }`}
         aria-label="Primary Navigation"
       >

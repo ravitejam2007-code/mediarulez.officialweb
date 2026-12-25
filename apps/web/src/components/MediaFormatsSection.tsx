@@ -53,25 +53,25 @@ export const MediaFormatsSection: React.FC = () => {
   const current = MEDIA_CATEGORIES.find((m) => m.id === selectedId) ?? MEDIA_CATEGORIES[0];
 
   return (
-    <section id="formats" className="mr-section-sky py-20 sm:py-28">
+    <section id="formats" className="relative py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
         <OneUIReveal className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1A6DFF]/20 bg-white/80 px-3.5 py-1 text-[12.5px] font-semibold text-[#1A6DFF]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1A6DFF]/20 bg-white/80 px-3.5 py-1 text-[12px] sm:text-[12.5px] font-semibold text-[#1A6DFF]">
             <Layers className="h-3.5 w-3.5" />
             Built for Every Format
           </span>
-          <h2 className="font-display mt-4 text-[2rem] font-semibold tracking-[-0.03em] text-[#0B0F19] sm:text-[2.75rem]">
+          <h2 className="font-display mt-4 text-[1.75rem] font-semibold tracking-[-0.03em] text-[#0B0F19] sm:text-[2.5rem] lg:text-[2.75rem]">
             Crystal-clear downloads for video, audio &amp; images
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-[15.5px] text-[#475467]">
+          <p className="mx-auto mt-3 max-w-2xl text-[14.5px] sm:text-[15.5px] text-[#475467]">
             Choose your preferred media type and download clean files from either the Mediarulez
             Website or Mediarulez CLI.
           </p>
         </OneUIReveal>
 
-        {/* One UI 10 Segmented Pill Selector */}
-        <OneUIReveal delay={0.08} className="mt-10 flex flex-wrap justify-center">
-          <div className="inline-flex flex-wrap justify-center gap-1.5 rounded-[28px] border border-white/85 bg-white/65 p-1.5 shadow-sm backdrop-blur-xl">
+        {/* Segmented Pill Selector */}
+        <OneUIReveal delay={0.08} className="mt-8 sm:mt-10 flex flex-wrap justify-center">
+          <div className="inline-flex max-w-full flex-wrap justify-center gap-1 sm:gap-1.5 rounded-[22px] sm:rounded-full border border-white/85 bg-white/65 p-1.5 shadow-sm backdrop-blur-xl">
             {MEDIA_CATEGORIES.map((item) => {
               const isActive = item.id === selectedId;
               return (
@@ -79,7 +79,7 @@ export const MediaFormatsSection: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedId(item.id)}
-                  className={`relative rounded-full px-5 py-2 text-[13.5px] font-medium transition-colors cursor-pointer ${
+                  className={`relative rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 text-[12.5px] sm:text-[13.5px] font-medium transition-colors cursor-pointer ${
                     isActive ? 'text-white' : 'text-[#334155] hover:text-[#0B0F19]'
                   }`}
                 >
@@ -106,19 +106,19 @@ export const MediaFormatsSection: React.FC = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.985 }}
               transition={{ duration: 0.36, ease: ONE_UI_EASE }}
-              className="mr-oneui-card grid grid-cols-1 gap-8 bg-white p-7 sm:p-10 lg:grid-cols-12"
+              className="mr-oneui-card grid grid-cols-1 gap-6 sm:gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:p-10"
             >
-              <div className="lg:col-span-7">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-[16px] bg-[#EAF2FF]">
+              <div className="min-w-0 lg:col-span-7">
+                <div className="inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-[14px] sm:rounded-[16px] bg-[#EAF2FF]">
                   {current.icon}
                 </div>
-                <h3 className="font-display mt-5 text-[1.65rem] font-semibold text-[#0B0F19] sm:text-[2rem]">
+                <h3 className="font-display mt-4 sm:mt-5 text-[1.45rem] font-semibold text-[#0B0F19] sm:text-[2rem]">
                   {current.title}
                 </h3>
-                <p className="mt-3 text-[15.5px] leading-relaxed text-[#475467]">
+                <p className="mt-2.5 sm:mt-3 text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#475467]">
                   {current.summary}
                 </p>
-                <div className="mt-6 inline-flex max-w-full overflow-x-auto items-center rounded-full border border-slate-200 bg-[#F7FAFF] px-4 py-2 font-mono text-[12.5px] text-[#1A6DFF]">
+                <div className="mt-5 sm:mt-6 block w-full sm:inline-flex sm:w-auto overflow-x-auto rounded-[16px] sm:rounded-full border border-[#DCEBFF] bg-[#F4F8FF] px-3.5 sm:px-4 py-2 font-mono text-[11.5px] sm:text-[12.5px] text-[#1A6DFF] whitespace-nowrap">
                   $ {current.command}
                 </div>
               </div>
@@ -127,7 +127,7 @@ export const MediaFormatsSection: React.FC = () => {
                 {current.highlights.map((hl, idx) => (
                   <div
                     key={hl}
-                    className="flex items-center gap-3.5 rounded-[20px] border border-slate-100 bg-[#F8FAFF] px-4 py-3.5"
+                    className="flex items-center gap-3.5 rounded-[20px] bg-gradient-to-r from-[#F2F7FF] via-[#F7FAFF] to-transparent px-4 py-3.5"
                   >
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1A6DFF] text-[12px] font-semibold text-white">
                       {idx + 1}
@@ -140,7 +140,7 @@ export const MediaFormatsSection: React.FC = () => {
           </AnimatePresence>
         </div>
 
-        {/* 3 Feature Squircle Cards */}
+        {/* 3 Feature Cards */}
         <OneUIStaggerGrid className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {[
             {
@@ -159,7 +159,7 @@ export const MediaFormatsSection: React.FC = () => {
             <motion.div
               key={card.title}
               variants={oneUIChildVariant}
-              className="mr-oneui-card bg-white/85 p-6 backdrop-blur-lg"
+              className="mr-oneui-card p-6"
             >
               <h4 className="font-display text-[1.05rem] font-semibold text-[#0B0F19]">
                 {card.title}

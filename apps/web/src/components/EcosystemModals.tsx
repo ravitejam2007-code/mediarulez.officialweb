@@ -78,7 +78,7 @@ export const EcosystemModals: React.FC<EcosystemModalsProps> = ({ isOpen, onClos
               ))}
             </div>
 
-            <div className="mt-5 rounded-[22px] border border-slate-200 bg-[#F8FAFF] p-4 text-[#0B0F19]">
+            <div className="mt-5 rounded-[22px] border border-[#DCEBFF] bg-[#F4F8FF] p-4 text-[#0B0F19]">
               <div className="flex items-center justify-between text-[12px] text-[#475467]">
                 <span className="inline-flex items-center gap-1.5 font-mono">
                   <Terminal className="h-3.5 w-3.5 text-[#1A6DFF]" />

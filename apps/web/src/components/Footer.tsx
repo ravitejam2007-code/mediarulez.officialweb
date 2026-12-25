@@ -3,9 +3,9 @@ import { MediarulezLogo } from './MediarulezLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-slate-200/70 bg-gradient-to-b from-[#F4F8FF] to-[#E6F0FF] py-14 sm:py-16">
+    <footer className="bg-transparent pt-12 pb-10 sm:pt-20 sm:pb-16">
       <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
             <MediarulezLogo size={28} />
             <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-[#475467]">
@@ -61,7 +61,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 pt-7 text-[13px] text-[#64748B] sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/60 pt-7 text-[13px] text-[#64748B] sm:flex-row">
           <p>© {new Date().getFullYear()} Mediarulez. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="/#top" className="hover:text-[#0B0F19]">
