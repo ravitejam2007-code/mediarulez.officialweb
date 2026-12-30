@@ -327,7 +327,7 @@ export function executeCommand(argv = [], options = {}) {
     const streams = [
       { kind: 'video', format: 'mp4', quality: '2160p 60fps', size: '284 MB' },
       { kind: 'video', format: 'webm', quality: '1080p HDR', size: '142 MB' },
-      { kind: 'audio', format: 'flac', quality: '24-bit / 96kHz', size: '68.4 MB' },
+      { kind: 'audio', format: 'flac', quality: 'lossless', size: '68.4 MB' },
       { kind: 'audio', format: 'mp3', quality: '320kbps', size: '9.8 MB' },
       { kind: 'image', format: 'png', quality: '6000x4000 original', size: '14.2 MB' },
     ];

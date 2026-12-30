@@ -2,17 +2,25 @@
   "name": "mediarulez-ecosystem",
   "version": "1.0.0",
   "private": true,
-  "description": "Mediarulez — Fast video, audio, and image media downloader across Website and CLI.",
+  "type": "module",
+  "description": "Mediarulez — Fast video, audio, and image media downloader across Website, Node Backend, and CLI.",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm --workspace=apps/web run dev",
+    "dev": "node scripts/run-api.mjs both",
+    "dev:all": "node scripts/run-api.mjs both",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "dev:api": "node scripts/run-api.mjs dev",
+    "dev:worker": "node scripts/run-api.mjs worker",
+    "server": "node apps/server/server.mjs",
+    "update:extractors": "node scripts/run-api.mjs update",
     "build": "npm --workspace=apps/web run build",
     "preview": "npm --workspace=apps/web run preview",
     "cli": "node packages/cli/bin/mediarulez.js",
-    "test": "npm --workspace=packages/cli run test && node scripts/brand-audit.mjs",
+    "test:api": "node scripts/run-api.mjs test",
+    "test": "npm --workspace=packages/cli run test && npm run test:api && node --test scripts/media-engine.test.mjs && node scripts/brand-audit.mjs",
     "audit:brand": "node scripts/brand-audit.mjs"
   },
   "keywords": [
@@ -21,8 +29,12 @@
     "video-downloader",
     "audio-extractor",
     "image-downloader",
+    "fastapi",
     "cli",
     "one-ui"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "youtubei.js": "^18.3.0"
+  }
 }

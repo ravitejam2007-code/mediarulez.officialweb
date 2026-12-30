@@ -1,0 +1,21 @@
+name: Weekly Extractor Update Check
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  verify-extractors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Upgrade yt-dlp and gallery-dl and run API tests
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r apps/api/requirements.txt
+          python -m apps.api.updater
+          python -m pytest apps/api/tests -v

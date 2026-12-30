@@ -8,16 +8,21 @@ import { CliShowcase } from './components/CliShowcase';
 import { Footer } from './components/Footer';
 import { EcosystemModals } from './components/EcosystemModals';
 import { DownloaderPage } from './pages/DownloaderPage';
+import { DmcaPage, TermsPage } from './pages/LegalPages';
 
-function getPageFromLocation(): 'home' | 'downloader' {
-  return window.location.pathname.startsWith('/downloader') ? 'downloader' : 'home';
+type PageRoute = 'home' | 'downloader' | 'terms' | 'dmca';
+
+function getPageFromLocation(): PageRoute {
+  const path = window.location.pathname;
+  if (path.startsWith('/downloader')) return 'downloader';
+  if (path.startsWith('/terms')) return 'terms';
+  if (path.startsWith('/dmca')) return 'dmca';
+  return 'home';
 }
 
 export function App() {
   const [downloadOpen, setDownloadOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState<'home' | 'downloader'>(() =>
-    getPageFromLocation()
-  );
+  const [currentPage, setCurrentPage] = useState<PageRoute>(() => getPageFromLocation());
 
   useEffect(() => {
     const syncRoute = () => {
@@ -75,7 +80,18 @@ export function App() {
 
           {currentPage === 'downloader' ? (
             <main>
-              <DownloaderPage onNavigateHome={(e) => navigate('/', e)} />
+              <DownloaderPage
+                onNavigateHome={(e) => navigate('/', e)}
+                onNavigate={navigate}
+              />
+            </main>
+          ) : currentPage === 'terms' ? (
+            <main>
+              <TermsPage onNavigateHome={(e) => navigate('/', e)} />
+            </main>
+          ) : currentPage === 'dmca' ? (
+            <main>
+              <DmcaPage onNavigateHome={(e) => navigate('/', e)} />
             </main>
           ) : (
             <main>
@@ -94,7 +110,7 @@ export function App() {
             </main>
           )}
 
-          <Footer />
+          <Footer onNavigate={navigate} />
         </div>
 
         <EcosystemModals isOpen={downloadOpen} onClose={() => setDownloadOpen(false)} />

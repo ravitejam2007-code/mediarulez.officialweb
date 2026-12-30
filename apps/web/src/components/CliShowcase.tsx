@@ -47,7 +47,7 @@ const PRESET_COMMANDS: CommandSample[] = [
     cmd: 'mediarulez audio https://media.example.com/session --format flac',
     lines: [
       { text: '◆ Mediarulez CLI  v1.0.0 · Audio Extractor', tone: 'blue' },
-      { text: '▸ Format       FLAC Lossless (24-bit / 96kHz)', tone: 'sky' },
+      { text: '▸ Format       FLAC Lossless', tone: 'sky' },
       { text: '  [1/2] Extracting lossless audio stream...', tone: 'muted' },
       { text: '✓ [2/2] Saved cleanly to ./downloads/session-master.flac (68.4 MB)', tone: 'green' },
     ],
@@ -71,7 +71,7 @@ const PRESET_COMMANDS: CommandSample[] = [
       { text: '◆ Mediarulez CLI  v1.0.0 · Available Streams', tone: 'blue' },
       { text: '  video   mp4    2160p 60fps          284 MB', tone: 'muted' },
       { text: '  video   webm   1080p HDR            142 MB', tone: 'muted' },
-      { text: '  audio   flac   24-bit / 96kHz       68.4 MB', tone: 'muted' },
+      { text: '  audio   flac   lossless             68.4 MB', tone: 'muted' },
       { text: '  image   png    6000x4000 original   14.2 MB', tone: 'muted' },
     ],
   },
@@ -252,7 +252,11 @@ export const CliShowcase: React.FC = () => {
                 >
                   <span className="font-semibold text-[#1A6DFF]">$</span>
                   <input
+                    id="cli-playground-command"
+                    name="cliCommand"
                     type="text"
+                    autoComplete="off"
+                    aria-label="Mediarulez CLI command"
                     value={customCmd}
                     onChange={(e) => setCustomCmd(e.target.value)}
                     placeholder="Try: mediarulez audio <url>"

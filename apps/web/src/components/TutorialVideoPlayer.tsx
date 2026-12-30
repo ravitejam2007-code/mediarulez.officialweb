@@ -337,7 +337,7 @@ function drawCliTutorialFrame(ctx: CanvasRenderingContext2D, elapsed: number) {
     const fade1 = (t - 0.14) / 0.06;
     writeLine('', '◆ Mediarulez CLI  v1.0.0 · Available Streams', '#1A6DFF', fade1);
     writeLine('', '  video   mp4    2160p 60fps          284 MB', '#475467', fade1);
-    writeLine('', '  audio   flac   24-bit / 96kHz       68.4 MB', '#475467', fade1);
+    writeLine('', '  audio   flac   lossless             68.4 MB', '#475467', fade1);
     writeLine('', '  image   png    6000x4000 original   14.2 MB', '#475467', fade1);
   }
 

@@ -1,0 +1,6 @@
+{
+  "blocked_domains": [
+    "takedown-example.invalid"
+  ],
+  "blocked_url_patterns": []
+}

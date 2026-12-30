@@ -5,7 +5,7 @@ import { MediarulezLogo } from './MediarulezLogo';
 import { ONE_UI_EASE } from './OneUIMotion';
 
 interface LiquidNavbarProps {
-  currentPage: 'home' | 'downloader';
+  currentPage: 'home' | 'downloader' | 'terms' | 'dmca';
   onNavigate: (path: string, e?: React.MouseEvent<HTMLAnchorElement>) => void;
   onOpenDownload: () => void;
 }
@@ -69,9 +69,9 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
         {/* Center: Only Website and CLI placed cleanly in the middle */}
         <div className="hidden md:flex items-center justify-self-center gap-1 rounded-full bg-white/35 p-1 border border-white/55">
           <a
-            href={currentPage === 'downloader' ? '/' : '#website'}
+            href={currentPage !== 'home' ? '/' : '#website'}
             onClick={(e) => {
-              if (currentPage === 'downloader') onNavigate('/', e);
+              if (currentPage !== 'home') onNavigate('/', e);
             }}
             className={`rounded-full px-4 py-1.5 text-[13.5px] font-medium transition-colors ${
               currentPage === 'home'
@@ -82,9 +82,9 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             Website
           </a>
           <a
-            href={currentPage === 'downloader' ? '/#cli' : '#cli'}
+            href={currentPage !== 'home' ? '/#cli' : '#cli'}
             onClick={(e) => {
-              if (currentPage === 'downloader') onNavigate('/#cli', e);
+              if (currentPage !== 'home') onNavigate('/#cli', e);
             }}
             className="rounded-full px-4 py-1.5 text-[13.5px] font-medium text-[#0B0F19] transition-colors hover:bg-white/75"
           >
@@ -128,20 +128,20 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
           >
             <div className="flex flex-col gap-1">
               <a
-                href={currentPage === 'downloader' ? '/' : '#website'}
+                href={currentPage !== 'home' ? '/' : '#website'}
                 onClick={(e) => {
                   setMobileOpen(false);
-                  if (currentPage === 'downloader') onNavigate('/', e);
+                  if (currentPage !== 'home') onNavigate('/', e);
                 }}
                 className="rounded-[18px] px-4 py-2.5 text-[15px] font-medium text-[#0B0F19] transition-colors hover:bg-white/75"
               >
                 Website
               </a>
               <a
-                href={currentPage === 'downloader' ? '/#cli' : '#cli'}
+                href={currentPage !== 'home' ? '/#cli' : '#cli'}
                 onClick={(e) => {
                   setMobileOpen(false);
-                  if (currentPage === 'downloader') onNavigate('/#cli', e);
+                  if (currentPage !== 'home') onNavigate('/#cli', e);
                 }}
                 className="rounded-[18px] px-4 py-2.5 text-[15px] font-medium text-[#0B0F19] transition-colors hover:bg-white/75"
               >

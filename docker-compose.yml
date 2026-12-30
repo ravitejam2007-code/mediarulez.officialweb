@@ -1,0 +1,78 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      MEDIARULEZ_API_HOST: "0.0.0.0"
+      MEDIARULEZ_API_PORT: "8000"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173}"
+      REDIS_URL: "redis://redis:6379/0"
+      ALLOW_MEMORY_FALLBACK: "false"
+      TRUST_PROXY_HEADERS: "true"
+      MAX_DURATION_SECONDS: "${MAX_DURATION_SECONDS:-3600}"
+      MAX_FILE_SIZE_MB: "${MAX_FILE_SIZE_MB:-500}"
+      RATE_LIMIT_INSPECT_PER_MINUTE: "${RATE_LIMIT_INSPECT_PER_MINUTE:-20}"
+      RATE_LIMIT_JOBS_PER_MINUTE: "${RATE_LIMIT_JOBS_PER_MINUTE:-10}"
+      TEMP_TTL_SECONDS: "${TEMP_TTL_SECONDS:-900}"
+      TEMP_CLEANUP_INTERVAL_SECONDS: "${TEMP_CLEANUP_INTERVAL_SECONDS:-60}"
+      TEMP_ROOT_DIR: "/tmp/mediarulez-api-jobs"
+      BLOCKLIST_DOMAINS: "${BLOCKLIST_DOMAINS:-}"
+    volumes:
+      - mediarulez_jobs:/tmp/mediarulez-api-jobs
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["arq", "apps.api.worker.WorkerSettings"]
+    environment:
+      REDIS_URL: "redis://redis:6379/0"
+      ALLOW_MEMORY_FALLBACK: "false"
+      MAX_DURATION_SECONDS: "${MAX_DURATION_SECONDS:-3600}"
+      MAX_FILE_SIZE_MB: "${MAX_FILE_SIZE_MB:-500}"
+      TEMP_TTL_SECONDS: "${TEMP_TTL_SECONDS:-900}"
+      TEMP_ROOT_DIR: "/tmp/mediarulez-api-jobs"
+      BLOCKLIST_DOMAINS: "${BLOCKLIST_DOMAINS:-}"
+    volumes:
+      - mediarulez_jobs:/tmp/mediarulez-api-jobs
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_BASE_URL: "${VITE_API_BASE_URL:-}"
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  mediarulez_jobs:
